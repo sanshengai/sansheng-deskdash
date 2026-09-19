@@ -1,10 +1,10 @@
 # sansheng-deskdash · your agent as a desktop-dashboard crew
 
-> **Tell it what you want to watch, and the agent turns it into a tile that lives on your Windows wallpaper — native, no browser, self-refreshing, and it asks to be fixed when it breaks.**
+> **Tell it what you want to watch, and the agent turns it into a tile that lives on your Windows or macOS wallpaper — native, no browser, self-refreshing, and it asks to be fixed when it breaks.**
 
 [中文](./README.md) | **English**
 
-![License](https://img.shields.io/badge/License-MIT-green) ![Platform](https://img.shields.io/badge/Platform-Windows-blue) ![Rainmeter](https://img.shields.io/badge/Rainmeter-4.5%2B-lightgrey) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green) ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-blue) ![Rainmeter](https://img.shields.io/badge/Rainmeter-4.5%2B-lightgrey) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 
 <p align="center">
   <img src="assets/board-desktop.jpg" width="720" alt="The board running on a real desktop, pinned to the wallpaper layer">
@@ -26,7 +26,7 @@ Most "desktop dashboards" are a browser tab or an Electron window, locked to the
 2. **On-the-spot collectors for long-tail sources** — if a source isn't in the library (your NAS, some small service with an API, a CSV you export), the agent **writes a read-only collector for it right there**. That's the layer nobody else automates: not "pick from a fixed list" but "if it has an API, it can be built."
 3. **Self-healing loop** — a module that fails 3 times in a row greys out and prompts *"tell me to fix the board"*; one sentence from you and the agent reads the diagnostics and semi-automatically repairs it. It **never rewrites code unattended** (a safety red line — see below).
 
-Designed for **non-programmers** (describe it in plain words; never touch Rainmeter INI or write scripts), friendly to programmers underneath. **Windows only.**
+Designed for **non-programmers** (describe it in plain words; never touch Rainmeter INI or write scripts), friendly to programmers underneath. **Windows and macOS, side by side — neither replaces the other.**
 
 ---
 
@@ -40,7 +40,8 @@ git clone https://github.com/sanshengai/sansheng-deskdash.git
 #    ⚠ Run this from the directory you cloned INTO (the repo's parent), not inside the repo,
 #      otherwise -Target points at the wrong path.
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\sansheng-deskdash" -Target "$(Get-Location)\sansheng-deskdash"
-#    macOS / Linux:  ln -s "$(pwd)/sansheng-deskdash" ~/.claude/skills/sansheng-deskdash
+#    macOS: same idea — native SwiftUI panel already implemented (see "Requirements" below); Linux can only store this repo, rendering isn't supported yet:
+#    ln -s "$(pwd)/sansheng-deskdash" ~/.claude/skills/sansheng-deskdash
 
 # 3. Open Claude Code and say:
 #    "help me build a desktop dashboard"
@@ -50,7 +51,7 @@ The agent runs an environment check (prompts `winget install Rainmeter.Rainmeter
 
 > Or via the plugin marketplace: `claude plugin marketplace add sanshengai/sansheng-deskdash` then `claude plugin install sansheng-deskdash`.
 
-**Requirements**: Windows · Rainmeter 4.5+ · Python 3.10+ (stdlib only) · optional `gh` (GitHub rate limits), `Pillow` (calendar image).
+**Requirements**: Windows (Rainmeter 4.5+) or macOS (just Xcode Command Line Tools, not the full Xcode) · Python 3.10+ (stdlib only) · optional `gh` (GitHub rate limits), `Pillow` (calendar image).
 
 ### Faster download in mainland China
 
@@ -151,8 +152,9 @@ The gallery is driven single-source from `registry/registry.json`; run `python s
 
 ## Requirements
 
-- **OS**: Windows (native desktop; skin deployment & scheduled task are Windows-only)
-- **Rainmeter** 4.5+ (`winget install Rainmeter.Rainmeter`)
+- **OS**: Windows or macOS (both native desktop) — Windows uses a Rainmeter skin + Scheduled Task, macOS uses a native SwiftUI panel + `launchd`; the collector layer is fully shared
+- **On Windows**: **Rainmeter** 4.5+ (`winget install Rainmeter.Rainmeter`)
+- **On macOS**: Xcode Command Line Tools (`xcode-select --install`) is enough — **no full Xcode, no Apple Developer account** (runs self-signed on your own machine)
 - **Python** 3.10+ (collectors are pure stdlib; allowlisted optional packages `requests` / `Pillow`)
 - **Optional**: `gh` (GitHub CLI), `Pillow` (calendar rendering)
 - **Host**: native to Claude Code; a root `AGENTS.md` bridges other AGENTS.md-reading agent hosts
@@ -189,7 +191,7 @@ I'm **sansheng (叁笙)**. I create AI content and build AI tools -- my site [sa
 
 ### Runtime dependencies
 
-- **Windows** + **[Rainmeter](https://www.rainmeter.net/) 4.5+** ([GPLv2](https://github.com/rainmeter/rainmeter/blob/master/LICENSE); a standalone runtime you install yourself via `winget`, **not bundled** by this repo)
+- **Windows** + **[Rainmeter](https://www.rainmeter.net/) 4.5+** ([GPLv2](https://github.com/rainmeter/rainmeter/blob/master/LICENSE); a standalone runtime you install yourself via `winget`, **not bundled** by this repo); **or macOS** + system-provided SwiftUI / AppKit (ships with Xcode Command Line Tools, likewise not bundled, no extra third-party dependency)
 - **Python >= 3.10** -- collectors are pure stdlib; optional packages are **not bundled, install-your-own**: `requests` ([Apache-2.0](https://github.com/psf/requests/blob/main/LICENSE)) / `Pillow` ([HPND](https://github.com/python-pillow/Pillow/blob/main/LICENSE)) / `tzdata` ([Apache-2.0](https://github.com/python/tzdata/blob/master/LICENSE), only for IANA timezone names)
 - **Optional**: `gh` (GitHub CLI, [MIT](https://github.com/cli/cli/blob/trunk/LICENSE), raises rate limits for the github module)
 - **Claude Code** (or any host that can execute SKILL.md / AGENTS.md)

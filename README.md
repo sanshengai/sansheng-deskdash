@@ -1,10 +1,10 @@
 # sansheng-deskdash · 桌面看板施工队
 
-> **你说想看什么,Agent 把它变成常驻 Windows 桌面的一块 —— 原生贴壁纸,不占浏览器,数据自己刷新,坏了自己会喊修。**
+> **你说想看什么,Agent 把它变成常驻 Windows 或 macOS 桌面的一块 —— 原生贴壁纸,不占浏览器,数据自己刷新,坏了自己会喊修。**
 
 **中文** | [English](./README_EN.md)
 
-![License](https://img.shields.io/badge/License-MIT-green) ![Platform](https://img.shields.io/badge/Platform-Windows-blue) ![Rainmeter](https://img.shields.io/badge/Rainmeter-4.5%2B-lightgrey) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green) ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-blue) ![Rainmeter](https://img.shields.io/badge/Rainmeter-4.5%2B-lightgrey) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 
 <p align="center">
   <img src="assets/board-desktop.jpg" width="720" alt="桌面看板装在真实桌面上的整体效果:一整块看板贴在壁纸层">
@@ -26,7 +26,7 @@
 2. **现场为长尾数据源写采集器** — 库里没有的数据源(自家 NAS、某个有 API 的小服务、你导出的 CSV),Agent **当场写一个只读采集器**贴上去。这是全行业没人做的一层:不是让你从固定清单里挑,而是有 API 就能造。
 3. **自愈闭环** — 模块连挂 3 次自动灰化并提示「对我说『修看板』」;你一句话触发,Agent 读诊断数据半自动重修。**绝不无人值守自动改码**(安全红线,见下)。
 
-面向**非程序员**设计(说人话提需求,不碰 Rainmeter INI、不手写脚本),程序员向下兼容。**仅 Windows。**
+面向**非程序员**设计(说人话提需求,不碰 Rainmeter INI、不手写脚本),程序员向下兼容。**Windows 与 macOS 双平台(并列实现,不是谁替代谁)。**
 
 ---
 
@@ -39,7 +39,7 @@ git clone https://github.com/sanshengai/sansheng-deskdash.git
 # 2. 装成 skill(软链到 ~/.claude/skills;Windows PowerShell,无需管理员)
 #    ⚠ 就在 clone 所在目录执行(仓的父目录,别先 cd 进仓),否则 -Target 会指错
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\sansheng-deskdash" -Target "$(Get-Location)\sansheng-deskdash"
-#    macOS / Linux 概念一致(本 skill 只在 Windows 出图,但仓可放任意机器):
+#    macOS 同理,原生 SwiftUI 面板已实装(见下「环境要求」);Linux 目前仅能存放本仓,暂不支持渲染:
 #    ln -s "$(pwd)/sansheng-deskdash" ~/.claude/skills/sansheng-deskdash
 
 # 3. 打开 Claude Code,说一句:
@@ -50,7 +50,7 @@ Agent 会自动:环境体检(缺 Rainmeter 提示 `winget install Rainmeter.Rain
 
 > 也可用插件市场安装:`claude plugin marketplace add sanshengai/sansheng-deskdash` 然后 `claude plugin install sansheng-deskdash`。
 
-**要求**:Windows · Rainmeter 4.5+ · Python 3.10+(标准库即可)· 可选 `gh`(GitHub 模块提限流)、`Pillow`(日历配图)。
+**要求**:Windows(Rainmeter 4.5+)或 macOS(仅需 Xcode Command Line Tools,免整套 Xcode)· Python 3.10+(标准库即可)· 可选 `gh`(GitHub 模块提限流)、`Pillow`(日历配图)。
 
 ### 国内加速下载
 
@@ -153,8 +153,9 @@ python scripts/validate_module.py modules/<id>   # 本地校验(与未来 CI 同
 
 ## 环境要求
 
-- **操作系统**:Windows(原生贴桌面;非 Windows 不支持皮肤部署与计划任务)
-- **Rainmeter** 4.5+(`winget install Rainmeter.Rainmeter`)
+- **操作系统**:Windows 或 macOS(均原生贴桌面)—— Windows 走 Rainmeter 皮肤 + 计划任务,macOS 走原生 SwiftUI 面板 + `launchd`,采集层两平台完全共用
+- **Windows 侧**:**Rainmeter** 4.5+(`winget install Rainmeter.Rainmeter`)
+- **macOS 侧**:Xcode Command Line Tools(`xcode-select --install`)即可,**不需要整套 Xcode、不需要 Apple 开发者账号**(本机自签运行)
 - **Python** 3.10+(采集器纯标准库;白名单可选包 `requests` / `Pillow`)
 - **可选**:`gh`(GitHub CLI,github 模块提限流 / 读私有仓)、`Pillow`(clock-calendar 画日历图)
 - **宿主**:Claude Code 原生;根目录 `AGENTS.md` 桥接其他读 AGENTS.md 的 Agent 宿主
@@ -199,7 +200,7 @@ GitHub 宝藏精选、AI 羊毛铺......
 
 ### 运行依赖
 
-- **Windows** + **[Rainmeter](https://www.rainmeter.net/) 4.5+**([GPLv2](https://github.com/rainmeter/rainmeter/blob/master/LICENSE),用户自行 `winget install` 安装的独立运行时,**非本仓捆绑**)
+- **Windows** + **[Rainmeter](https://www.rainmeter.net/) 4.5+**([GPLv2](https://github.com/rainmeter/rainmeter/blob/master/LICENSE),用户自行 `winget install` 安装的独立运行时,**非本仓捆绑**);**或 macOS** + 系统自带 SwiftUI / AppKit(随 Xcode Command Line Tools 提供,同样非本仓捆绑,无额外第三方依赖)
 - **Python >= 3.10** -- 采集器纯标准库;可选包均**非捆绑、用户自装**:`requests`([Apache-2.0](https://github.com/psf/requests/blob/main/LICENSE))/ `Pillow`([HPND](https://github.com/python-pillow/Pillow/blob/main/LICENSE))/ `tzdata`([Apache-2.0](https://github.com/python/tzdata/blob/master/LICENSE),仅用 IANA 时区名时需要)
 - **可选**:`gh`(GitHub CLI,[MIT](https://github.com/cli/cli/blob/trunk/LICENSE),github 模块提限流)
 - **Claude Code**(或任何能按 SKILL.md / AGENTS.md 执行的 agent 宿主)
