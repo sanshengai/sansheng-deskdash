@@ -1,6 +1,6 @@
 ---
 name: sansheng-deskdash
-description: Use when 用户在 Windows 或 macOS 上搭建、修改、修复或卸载常驻桌面看板，涉及天气、待办、服务器或 GitHub 模块；Windows 走 Rainmeter 皮肤，macOS 走原生 SwiftUI 面板，采集层两平台共用；触发词：桌面看板、桌面挂件、桌面看板改布局、看板不更新、卸载看板、Mac 看板。浏览器或 Electron 仪表盘不用此 Skill。
+description: 搭建、修改、修复或卸载 Windows（Rainmeter）或 macOS（原生 SwiftUI）常驻桌面看板（天气/待办/服务器/GitHub）。触发词：桌面看板、Mac 看板。
 ---
 
 # sansheng-deskdash
