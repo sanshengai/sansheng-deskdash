@@ -81,10 +81,10 @@ Skill 修改采用 RED-GREEN-REFACTOR：
 
 ## 部署与同步
 
-- Skill 真源：`C:\Users\sandy\Cowork\skills\sansheng-deskdash\SKILL.md`。
+- Skill 真源：`<skill-root>\SKILL.md`。
 - 该目录是独立 Git 仓；规则测试通过后单独提交并推送 `origin/main`。
 - 办公室电脑通过现有 Junction/直读路径立即生效，修改后验证四家入口都能读取同一份 `SKILL.md`。
-- 在 `C:\Users\sandy\Cowork\SYNC.md` 顶部变更日志记录规则、精确路径、另一台电脑动作和双机状态；Cowork 主仓单独提交并推送。
+- 在 `<workspace>\SYNC.md` 顶部变更日志记录规则、精确路径、另一台电脑动作和双机状态；Cowork 主仓单独提交并推送。
 - 家里电脑动作：先更新 Cowork 主仓的 `SYNC.md`，再在 `skills\sansheng-deskdash` 独立仓执行 `git pull --ff-only origin main`，最后验证四家 Skill 入口。
 
 ## 验收标准

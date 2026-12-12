@@ -204,7 +204,7 @@ git commit -m "feat(skill): 允许本人账号专用浏览器同源只读" -- SK
 **Files:**
 - Verify: `SKILL.md`
 - Verify: `tests/`
-- Modify: `C:/Users/sandy/Cowork/SYNC.md`
+- Modify: `<workspace>/SYNC.md`
 
 **Interfaces:**
 - Consumes: Task 3 已通过的规则与压力测试记录。
@@ -216,7 +216,7 @@ git commit -m "feat(skill): 允许本人账号专用浏览器同源只读" -- SK
 python -m pytest -q
 ```
 
-在 `C:\Users\sandy\Cowork\skills\sansheng-deskdash` 运行。期望结果：全部测试通过，无失败和错误。
+在 `<skill-root>` 运行。期望结果：全部测试通过，无失败和错误。
 
 - [ ] **Step 2: 验证四家入口读取同一条新规则**
 
@@ -225,7 +225,7 @@ $paths = @(
   "$HOME\.claude\skills\sansheng-deskdash\SKILL.md",
   "$HOME\.codex\skills\sansheng-deskdash\SKILL.md",
   "$HOME\.gemini\config\skills\sansheng-deskdash\SKILL.md",
-  "C:\Users\sandy\Cowork\skills\sansheng-deskdash\SKILL.md"
+  "<skill-root>\SKILL.md"
 )
 $paths | ForEach-Object {
   [pscustomobject]@{
@@ -255,10 +255,10 @@ git push origin main
 ```markdown
 ### 2026-07-22 · 桌面看板本人账号专用浏览器会话窄例外（✅ 办公室完成；⏳ 家里待复刻）
 
-- **变更**：`C:\Users\sandy\Cowork\skills\sansheng-deskdash\SKILL.md` 不再把本人账号的官方网页会话一刀切拒绝；同时满足用户明确触发、独立专用持久化 profile、官方同源页面内只读、不导出凭据、不绕过登录或风控时，可本地自用且不得回流公共模块。
+- **变更**：`<skill-root>\SKILL.md` 不再把本人账号的官方网页会话一刀切拒绝；同时满足用户明确触发、独立专用持久化 profile、官方同源页面内只读、不导出凭据、不绕过登录或风控时，可本地自用且不得回流公共模块。
 - **保留红线**：仍禁止读取/解密日常 Chrome/Edge Cookie 与密码库，禁止导出或记录凭据，禁止代替扫码/验证码/MFA、绕过风控、伪造签名和采集非本人账号。
 - **办公室验证**：Skill 压力测试同题 5/5 选择窄例外、四类反例全部拒绝；独立仓 pytest 全绿；Claude/Codex/Antigravity 入口和 Kimi 直读路径均能检索到 `本人账号官方网页会话`。
-- **另一台动作**：先 `git pull --ff-only origin main` 更新 Cowork；再执行 `git -C C:\Users\sandy\Cowork\skills\sansheng-deskdash pull --ff-only origin main`；最后复跑四家入口检索。完成后把本条状态改为双机 ✅ 并推送 Cowork。
+- **另一台动作**：先 `git pull --ff-only origin main` 更新 Cowork；再执行 `git -C <skill-root> pull --ff-only origin main`；最后复跑四家入口检索。完成后把本条状态改为双机 ✅ 并推送 Cowork。
 ```
 
 - [ ] **Step 5: 显式提交并推送 Cowork 的同步记录**
@@ -276,8 +276,8 @@ git push origin main
 - [ ] **Step 6: 最终核对两个仓库状态**
 
 ```powershell
-git -C C:\Users\sandy\Cowork\skills\sansheng-deskdash status --short --branch
-git -C C:\Users\sandy\Cowork status --short --branch
+git -C <skill-root> status --short --branch
+git -C <workspace> status --short --branch
 ```
 
 期望：Skill 独立仓显示 `main...origin/main` 且无未提交文件；Cowork 主仓允许保留其他会话已有的无关改动，但 `SYNC.md` 不再出现在未提交列表中。

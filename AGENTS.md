@@ -8,9 +8,9 @@
 
 ## 五工作流(全在 SKILL.md)
 
-初装 / 加模块(含现场造) / 改布局 / 排障 / 升级与卸载。每个分支的具体命令行在 `SKILL.md` 对应小节,别自行发明流程。
+初装 / 加模块(含现场造) / 改布局 / 排障 / 升级与卸载。每个分支的具体命令行在 `SKILL.md` 链接的对应手册,别自行发明流程。
 
-## 入口命令(真实签名见 SKILL.md 通用速查表)
+## 入口命令(真实签名见 references/platform-selection.md)
 
 - `python scripts/doctor.py` — 环境体检,输出 JSON(含 `height_budget`)。
 - `python scripts/assemble.py --board <board> --size M [--budget N] [--modules a,b,c] [--out path]` — band.inc 拼整板 .ini。
